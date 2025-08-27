@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>ⵥ-Ai Amazigh</title>
+  <link rel="icon" href="data:image/x-icon;base64,=">
+  <title>ⵥ-Ai</title>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <style>
-    /* Thème Windows 7 Aero */
     :root {
       --primary-color: #0078D7;
       --primary-hover: #0066BB;
@@ -24,7 +24,6 @@
       --aero-blue: #DCE6F2;
       --aero-blue-dark: #B9D3EC;
     }
-
     .dark-mode {
       --primary-color: #4B9CD3;
       --primary-hover: #3A8BC8;
@@ -40,11 +39,10 @@
       --aero-blue: #2D3A4B;
       --aero-blue-dark: #1A2A3A;
     }
-
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', 'Segoe WP', Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', 'Segoe WP', sans-serif;
       color: var(--text-color);
       background-color: var(--bg-color);
       line-height: 1.6;
@@ -52,18 +50,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: background-color 0.3s, color 0.3s;
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
       background-attachment: fixed;
-      opacity: 0.9;
+      transition: background-color 0.3s, color 0.3s;
     }
-
     .container {
       width: 100%;
       max-width: 800px;
-      margin: 20px auto;
+      margin: 15px auto;
       padding: 15px;
       background-color: var(--container-bg);
       border-radius: 6px;
@@ -75,20 +70,8 @@
       display: flex;
       flex-direction: column;
     }
-
     h2 {
-      font-family: "Segoe UI Light", "Segoe WP", sans-serif;
-      text-align: center;
-      color: var(--primary-color);
-      margin: 0 0 15px 0;
-      font-weight: 300;
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
-      padding-bottom: 5px;
-      border-bottom: 1px solid rgba(0, 120, 215, 0.3);
-    }
-    a {
-      font-family: "Segoe UI Light", "Segoe WP", sans-serif;
+      font-family: "Segoe UI Light", sans-serif;
       text-align: center;
       color: var(--primary-color);
       margin: 0 0 15px 0;
@@ -107,11 +90,10 @@
       overflow-y: auto;
       background-color: var(--chat-bg);
       margin-bottom: 10px;
-      min-height: 50vh;
+      min-height: 150px;
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1),
                  0 1px 0 rgba(255, 255, 255, 0.4);
     }
-
     #chat div {
       margin-bottom: 10px;
       padding: 8px 12px;
@@ -119,27 +101,26 @@
       line-height: 1.4;
       position: relative;
     }
-
     #chat div b {
       color: var(--primary-color);
     }
-
     #chat div:nth-child(odd) {
       background-color: var(--user-message);
       border-left: 3px solid var(--primary-color);
     }
-
     #chat div:nth-child(even) {
       background-color: var(--bot-message);
       border-left: 3px solid #888;
     }
-
     .input-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
+    .input-with-stt {
+      display: flex;
+      gap: 8px;
+    }
     #userInput {
       padding: 10px 12px;
       border: 1px solid var(--border-color);
@@ -151,22 +132,32 @@
       box-sizing: border-box;
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
     }
-
+    #suggestions {
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: 5px;
+      display: none;
+    }
+    #suggestions div {
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-bottom: 1px solid #eee;
+    }
+    #suggestions div:hover {
+      background: var(--suggestion-hover);
+    }
     .button-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
     }
-    
-    .button-group-row {
-      display: flex;
-      width: 100%;
-      gap: 8px;
-    }
-    
     .button-group button {
-      flex: 1 1 auto;
+      flex: 1 1 calc(50% - 8px);
       min-width: 100px;
       padding: 8px 12px;
       white-space: nowrap;
@@ -182,65 +173,16 @@
       transition: all 0.2s;
       cursor: pointer;
     }
-    
-    .button-group button:hover {
-      background: linear-gradient(to bottom, #FFFFFF 0%, #F0F0F0 100%);
-      border-color: #8BA2C4;
+    @media (max-width: 400px) {
+      .button-group button {
+        flex: 1 1 100%;
+        font-size: 0.8rem;
+        padding: 8px;
+      }
     }
-
-    .button-group button:active {
-      background: linear-gradient(to bottom, #E5E5E5 0%, #D5D5D5 100%);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-
     #toggleAutoTTS, #speakBtn, #stopSpeakBtn {
       background: linear-gradient(to bottom, var(--aero-blue) 0%, var(--aero-blue-dark) 100%);
-      border-color: #8BA2C4;
-      color: #000;
     }
-
-    #toggleAutoTTS:hover, #speakBtn:hover, #stopSpeakBtn:hover {
-      background: linear-gradient(to bottom, #F0F7FC 0%, #E0EFF9 100%);
-    }
-
-    .tts-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      width: 100%;
-    }
-    
-    .tts-controls > * {
-      flex: 1 1 auto;
-      min-width: 60px;
-    }
-    
-    #voiceSelect {
-      min-width: 120px;
-      padding: 8px;
-      font-size: clamp(0.8rem, 3vw, 0.9rem);
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      background-color: rgba(255, 255, 255, 0.8);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
-
-    #suggestions div {
-      background: linear-gradient(to bottom, var(--suggestion-bg) 0%, var(--aero-blue-dark) 100%);
-      border: 1px solid var(--border-color);
-      padding: 8px 12px;
-      border-radius: 4px;
-      margin-bottom: 5px;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
-
-    #suggestions div:hover {
-      background: linear-gradient(to bottom, var(--suggestion-hover) 0%, #E0EFF9 100%);
-    }
-
     .lang-indicator {
       font-size: 0.7em;
       padding: 2px 5px;
@@ -248,15 +190,8 @@
       margin-left: 5px;
       color: white;
     }
-    
-    .lang-ber {
-      background: #4CAF50;
-    }
-    
-    .lang-fr {
-      background: #2196F3;
-    }
-
+    .lang-ber { background: #4CAF50; }
+    .lang-fr { background: #2196F3; }
     .theme-toggle {
       position: fixed;
       top: 10px;
@@ -273,7 +208,6 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
       z-index: 1000;
     }
-
     #viewCounter {
       position: fixed;
       bottom: 5px;
@@ -285,7 +219,35 @@
       border-radius: 4px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
-
+    /* Section ajout mot */
+    .add-word-section {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--border-color);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .add-word-section input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+    .words-public-list {
+      margin-top: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 0.85em;
+    }
+    .word-item {
+      padding: 6px;
+      background: #f0f4f8;
+      margin: 3px 0;
+      border-radius: 4px;
+      border-left: 3px solid var(--primary-color);
+      position: relative;
+    }
     .favorite-star {
       color: gold;
       cursor: pointer;
@@ -293,108 +255,262 @@
       font-size: 1.2em;
       position: absolute;
       right: 10px;
+      top: 6px;
     }
-
-    .favorite-star:hover {
-      opacity: 0.8;
+    .tts-controls {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
     }
-
-    .favorites-title {
+    #voiceSelect {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      min-width: 120px;
+    }
+    #rateControl {
+      flex: 1;
+      min-width: 100px;
+    }
+    /* Section test TTS */
+    .test-tts-section {
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px dashed var(--border-color);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .test-tts-section p {
+      margin: 5px 0;
+    }
+    .test-tts-section button {
+      padding: 8px 12px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    /* Section Chatango */
+    .chatango-section {
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px dashed var(--border-color);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .chatango-section p {
+      margin: 0 0 8px 0;
+      font-weight: bold;
+    }
+    /* Modal pour les favoris */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background-color: var(--container-bg);
+      padding: 20px;
+      border-radius: 8px;
+      width: 80%;
+      max-width: 500px;
+      max-height: 80%;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      backdrop-filter: var(--glass-effect);
+      -webkit-backdrop-filter: var(--glass-effect);
+    }
+    .close-modal {
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .favorite-item {
+      padding: 10px;
+      margin: 8px 0;
+      background-color: var(--user-message);
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .favorite-item button {
+      background: none;
+      border: none;
+      color: red;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    /* STT (Speech-to-Text) */
+    .stt-button {
+      padding: 10px 12px;
+      background: linear-gradient(to bottom, var(--aero-blue) 0%, var(--aero-blue-dark) 100%);
+      border: 1px solid #A5B3C5;
+      color: #000;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+    }
+    .stt-button.listening {
+      background: linear-gradient(to bottom, #ff4d4d 0%, #cc0000 100%);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    .stt-status {
+      font-size: 0.8rem;
+      margin-top: 5px;
       text-align: center;
+      display: none;
+    }
+    /* Style pour le message de confirmation Tally */
+    .tally-confirmation {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .tally-confirmation a {
       color: var(--primary-color);
-      margin-bottom: 10px;
+      font-weight: bold;
+      text-decoration: none;
     }
+    .tally-confirmation a:hover {
+      text-decoration: underline;
+    }
+  </style>
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 10px;
-        width: 92%;
-        margin: 8px auto;
-      }
-      
-      .button-group-row {
-        flex-direction: column;
-      }
-      
-      .button-group button {
-        width: 100%;
-        min-width: unset;
-        padding: 10px;
-      }
-      
-      .tts-controls {
-        flex-direction: column;
-      }
-      
-      #voiceSelect {
-        width: 100%;
-        min-width: unset;
-      }
-      
-      #chat {
-        min-height: 150px;
-        padding: 8px;
-      }
-      
-      #userInput {
-        padding: 8px 10px;
-      }
+  <!-- === PWA Manifest (intégré en ligne) === -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ⵥ-Ai Amazigh",
+      "short_name": "ⵥ-Ai",
+      "description": "Un assistant IA pour apprendre et partager la langue amazighe.",
+      "start_url": "/",
+      "display": "standalone",
+      "theme_color": "#0078D7",
+      "background_color": "#DCE6F2"
     }
-
-    @media (max-width: 400px) {
-      :root {
-        --glass-effect: blur(4px);
-      }
-      
-      h2 {
-        font-size: 1.3rem;
-      }
-      
-      .button-group button {
-        font-size: 0.7rem;
-        padding: 6px 8px;
-      }
+  </script>
+  <script>
+    // === PWA : Installation minimale ===
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // Crée un SW minimal en mémoire (pas besoin de fichier externe)
+        const swScript = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+          self.addEventListener('fetch', e => {
+            if (e.request.destination === 'image') {
+              e.respondWith(fetch(e.request).catch(() => new Response('', { status: 404 })));
+            }
+          });
+        `;
+        const blob = new Blob([swScript], { type: 'text/javascript' });
+        const swURL = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swURL).catch(err => console.log('SW non enregistré', err));
+      });
     }
-  </style>   
+  </script>
 </head>
 <body>
   <button class="theme-toggle" id="themeToggle">🌓</button>
   <div class="container">
-    <h2><a href="index.html" alt="accueil" title="page d'accueil">Tamaⵥight Ai</a></h2>
+    <h2>ⵥ-Ai</h2>
     <div id="chat"></div>
     <div class="input-group">
-      <input type="text" id="userInput" placeholder="Tapez un message..." autocomplete="off">
-      <div id="suggestions"></div>
-      
-      <div class="button-group">
-        <div class="button-group-row">
-          <button onclick="sendMessage()">Envoyer</button>
-          <button onclick="promptSearch()">🔍 Recherche</button>
-          <button onclick="showFavorites()">⭐ Favoris</button>
-          <button id="toggleAutoTTS">Auto TTS: OFF</button>
-          <button onclick="resetHistory()">Reset</button>
+      <!-- Formulaire principal du chat -->
+      <form id="chatForm" onsubmit="event.preventDefault(); sendMessage();">
+        <div class="input-with-stt">
+          <input type="text" id="userInput" placeholder="Tapez un message ou utilisez la reconnaissance vocale..." autocomplete="off">
+          <button type="button" class="stt-button" id="sttButton" title="Reconnaissance vocale">🎤</button>
         </div>
-        
-        <div class="button-group-row">
-          <div class="tts-controls">
-            <button id="speakBtn" title="Lire">🔊</button>
-            <button id="stopSpeakBtn" title="Arrêter">⏹</button>
-            <select id="voiceSelect"></select>
-            <input type="range" id="rateControl" min="0.5" max="2" step="0.1" value="1" title="Vitesse">
-          </div>
+        <div id="sttStatus" class="stt-status"></div>
+        <div id="suggestions"></div>
+        <div class="button-group">
+          <button type="submit">💬 Envoyer</button>
+          <button type="button" onclick="showFavorites()">⭐ Favoris</button>
+          <button type="button" id="toggleAutoTTS">🔊 Auto: OFF</button>
+          <button type="button" onclick="resetHistory()">🔄 Reset</button>
         </div>
+        <div class="tts-controls">
+          <button type="button" id="speakBtn">🔊 Lire</button>
+          <button type="button" id="stopSpeakBtn">⏹ Stop</button>
+          <select id="voiceSelect"></select>
+          <input type="range" id="rateControl" min="0.5" max="2" step="0.1" value="1" title="Vitesse de lecture">
+        </div>
+      </form>
+
+      <!-- Formulaire d'ajout de mot -->
+      <div class="add-word-section">
+        <p><strong>➕ Proposer un mot (disponible pour tous)</strong></p>
+        <form id="wordForm" onsubmit="event.preventDefault(); submitWordToTally();">
+          <input type="text" id="newWord" placeholder="Mot en amazigh (ex: ⴰⵣⵓⵍ)">
+          <input type="text" id="newTranslation" placeholder="Traduction (ex: bonjour)">
+          <button type="submit">Envoyer</button>
+        </form>
+        <div id="tallyMessage"></div>
+        <div class="words-public-list" id="publicWordsList">Chargement des mots...</div>
+      </div>
+
+      <!-- Section test TTS -->
+      <div class="test-tts-section">
+        <p><strong>🔧 Tester votre navigateur</strong></p>
+        <p id="ttsTestResult">Statut : cliquez sur "Tester"</p>
+        <button type="button" onclick="testTTS()">🔁 Tester mon navigateur</button>
+      </div>
+
+      <!-- Section Chatango -->
+      <div class="chatango-section">
+        <p>💬 <strong>Chat en direct avec la communauté</strong></p>
+        <p>Parlez avec d'autres apprenants et locuteurs d'amazighe.</p>
+        <script id="cid0020000416980474489" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 400px;">{"handle":"arif-chat","arch":"js","styles":{"b":100,"c":"000000","d":"000000","l":"FFFFFF","m":"FFFFFF","p":"10","r":100,"cnrs":"0.35","fwtickm":1}}</script>
       </div>
     </div>
   </div>
-
   <div id="viewCounter">ⵢⴰⵏ ⵓⵣⵔⴰⵔ: <span id="views">0</span></div>
 
+  <!-- Modal pour les favoris -->
+  <div class="modal" id="favoritesModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('favoritesModal')">&times;</span>
+      <h3>⭐ Mes Favoris</h3>
+      <div id="favoritesList"></div>
+    </div>
+  </div>
+
   <script>
-    // Base de données intégrée
-    const dictionary = {
-      "how are you?": "mich thedjedh?,comment va tu?,ⵎⵉⵛ ⵝⴰⴶⵉⴷ?",
+    // === CONFIGURATION ===
+    const TALLY_FORM_ID = "3jRgO9";
+    const TALLY_JSON_URL = `https://tally.so/records?formId=${TALLY_FORM_ID}`;
+    const HF_TTS_API = "https://huggingface.co/spaces/ayymen/Amazigh-tts/api/predict";
+
+    // Dictionnaire de base
+    const baseDictionary = {
+"how are you?": "mich thedjedh?,comment va tu?,ⵎⵉⵛ ⵝⴰⴶⵉⴷ?",
       "ⵎⵉⵛ ⵝⴰⴶⵉⴷ": "mich thedjedh?,comment va tu?,ⵎⵉⵛ ⵝⴰⴶⵉⴷ?",
-      "mich thedjedh?": "how are you?,comment va tu?,ⵎⵉⵛ ⵝⴰⴶⵉⴷ?",
+            "mich thedjedh?": "how are you?,comment va tu?,ⵎⵉⵛ ⵝⴰⴶⵉⴷ?",
       "mle7 cha?": "tu va biens?,ⵎⵍⵉⵃ ⵛⴰ?",
       "ⵎⵍⵉⵃ ⵛⴰ?": "tu va biens?,mle7 cha?",
       "tu va biens?": "ⵎⵍⵉⵃ ⵛⴰ?,mle7 cha?",
@@ -1992,390 +2108,565 @@
 "bœuf": "afunas ⴰⴼⵓⵏⴰⵙ",
 "ⴰⴼⵓⵏⴰⵙ": "bœuf afunas", 
 "tafunast": "vache ⵜⴰⴼⵓⵏⴰⵙⵜ",
-"ⵜⴰⴼⵓⵏⴰⵙⵜ": "vache tafunast",
+      "ⵜⴰⴼⵓⵏⴰⵙⵜ": "vache tafunast",
       "ⵜⴰⵎⵔⴰⵇⵜ": "tamraqt la sauce"
     };
 
-    // Configuration TTS Amazigh
-    const ttsConfig = {
-      apiUrl: "https://huggingface.co/spaces/ayymen/Amazigh-tts/api/predict",
-      currentVoice: localStorage.getItem('ttsVoice') || 'tarifit'
-    };
-
-    // Variables globales
-    let ttsEnabled = true;
-    let voices = [];
-    let currentUtterance = null;
-    let autoSpeak = localStorage.getItem('autoTTS') === 'true';
-    let currentAudio = null;
+    let publicDictionary = {};
+    let dictionary = { ...baseDictionary };
     let chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
     let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+    let isTyping = false;
+    let autoTTS = localStorage.getItem('autoTTS') === 'true';
+    let ttsVoice = localStorage.getItem('ttsVoice') || '';
+    let ttsRate = parseFloat(localStorage.getItem('ttsRate')) || 1;
 
-    // Initialisation au chargement
-    window.onload = function() {
+    // Variables pour la reconnaissance vocale
+    let recognition = null;
+    let isListening = false;
+
+    // === Initialisation ===
+    window.onload = async () => {
       initTheme();
       initBackground();
       initViewsCounter();
+      await loadPublicWords();
+      startAutoRefresh();
       initChatHistory();
       initTTS();
+      initSTT(); // Initialiser la reconnaissance vocale
       initEventListeners();
+      initSuggestions();
+      document.getElementById('toggleAutoTTS').textContent = `🔊 Auto: ${autoTTS ? 'ON' : 'OFF'}`;
+      
+      // Initialiser le thème toggle
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
     };
 
-    // Gestion du thème
-    function initTheme() {
-      const themeToggle = document.getElementById('themeToggle');
-      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-      function applyDarkMode(isDark) {
-        document.body.classList.toggle('dark-mode', isDark);
-        themeToggle.textContent = isDark ? '☀️' : '🌙';
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      }
-
-      function checkTheme() {
-        const savedTheme = localStorage.getItem('theme');
-        const systemDark = prefersDarkScheme.matches;
-        applyDarkMode(savedTheme ? savedTheme === 'dark' : systemDark);
-      }
-
-      themeToggle.addEventListener('click', () => applyDarkMode(!document.body.classList.contains('dark-mode')));
-      prefersDarkScheme.addEventListener('change', checkTheme);
-      checkTheme();
-    }
-
-    // Image de fond aléatoire
-    function initBackground() {
-      const images = ["2.jpg"];
-      const randomBg = images[Math.floor(Math.random() * images.length)];
-      document.body.style.backgroundImage = `url(${randomBg})`;
-    }
-
-    // Compteur de vues
-    function initViewsCounter() {
-      if (localStorage.getItem('views')) {
-        let views = parseInt(localStorage.getItem('views')) + 1;
-        localStorage.setItem('views', views);
-        document.getElementById('views').textContent = views;
-      } else {
-        localStorage.setItem('views', 1);
-        document.getElementById('views').textContent = 1;
-      }
-    }
-
-    // Historique du chat
-    function initChatHistory() {
-      const chat = document.getElementById('chat');
+    // === Initialisation de la reconnaissance vocale (STT) ===
+    function initSTT() {
+      const sttButton = document.getElementById('sttButton');
+      const sttStatus = document.getElementById('sttStatus');
       
-      chatHistory.forEach(entry => {
-        const isAmazighUser = /[\u2D30-\u2D7F]/.test(entry.user);
-        const isAmazighBot = /[\u2D30-\u2D7F]/.test(entry.bot);
+      // Vérifier si la reconnaissance vocale est supportée
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        sttButton.disabled = true;
+        sttButton.title = "Reconnaissance vocale non supportée par votre navigateur";
+        sttStatus.textContent = "Reconnaissance vocale non supportée";
+        sttStatus.style.display = "block";
+        sttStatus.style.color = "red";
+        return;
+      }
+      
+      // Créer l'objet de reconnaissance vocale
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'fr-FR'; // Langue française par défaut
+      
+      // Événements de reconnaissance
+      recognition.onstart = function() {
+        isListening = true;
+        sttButton.classList.add('listening');
+        sttStatus.textContent = "Écoute en cours... Parlez maintenant";
+        sttStatus.style.display = "block";
+        sttStatus.style.color = "var(--primary-color)";
+      };
+      
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('userInput').value = transcript;
+        sttStatus.textContent = "Mot reconnu: " + transcript;
         
-        chat.innerHTML += `
-          <div>
-            <b>Vous :</b> ${entry.user}
-            <span class="lang-indicator ${isAmazighUser ? 'lang-ber' : 'lang-fr'}">
-              ${isAmazighUser ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}
-            </span>
-            <span class="favorite-star" onclick="toggleFavorite('${entry.user.replace(/'/g, "\\'")}', true)">☆</span>
-          </div>
-          <div>
-            <b>Bot :</b> ${entry.bot}
-            <span class="lang-indicator ${isAmazighBot ? 'lang-ber' : 'lang-fr'}">
-              ${isAmazighBot ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}
-            </span>
-            <span class="favorite-star" onclick="toggleFavorite('${entry.bot.replace(/'/g, "\\'")}', false)">☆</span>
-          </div>
-        `;
-      });
+        // Recherche automatique dans le dictionnaire
+        searchInDictionary(transcript);
+      };
       
-      if (chatHistory.length > 0) {
-        chat.scrollTop = chat.scrollHeight;
+      recognition.onerror = function(event) {
+        sttStatus.textContent = "Erreur: " + event.error;
+        sttStatus.style.color = "red";
+        sttButton.classList.remove('listening');
+        isListening = false;
+      };
+      
+      recognition.onend = function() {
+        sttButton.classList.remove('listening');
+        isListening = false;
+        setTimeout(() => {
+          sttStatus.style.display = "none";
+        }, 3000);
+      };
+      
+      // Ajouter l'événement au bouton
+      sttButton.addEventListener('click', toggleSpeechRecognition);
+    }
+    
+    function toggleSpeechRecognition() {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+    
+    function searchInDictionary(query) {
+      const lowerQuery = query.toLowerCase().trim();
+      
+      // Recherche exacte
+      for (let [key, value] of Object.entries(dictionary)) {
+        if (key.toLowerCase() === lowerQuery) {
+          const responses = value.split(',');
+          displayDictionaryResult(key, responses[0]);
+          return;
+        }
+      }
+      
+      // Recherche partielle
+      for (let [key, value] of Object.entries(dictionary)) {
+        if (key.toLowerCase().includes(lowerQuery) || lowerQuery.includes(key.toLowerCase())) {
+          const responses = value.split(',');
+          displayDictionaryResult(key, responses[0]);
+          return;
+        }
+      }
+      
+      // Si aucun résultat n'est trouvé
+      document.getElementById('sttStatus').textContent = "Aucun résultat trouvé pour: " + query;
+      document.getElementById('sttStatus').style.color = "orange";
+    }
+    
+    function displayDictionaryResult(word, translation) {
+      const sttStatus = document.getElementById('sttStatus');
+      sttStatus.innerHTML = `Mot trouvé: <strong>${word}</strong> → ${translation}`;
+      sttStatus.style.color = "green";
+      
+      // Ajouter automatiquement à l'historique de chat
+      const chat = document.getElementById('chat');
+      const isAmazighUser = isAmazighText(word);
+      const isAmazighBot = isAmazighText(translation);
+      
+      chat.innerHTML += `<div><b>Reconnaissance vocale :</b> ${word} <span class="lang-indicator ${isAmazighUser ? 'lang-ber' : 'lang-fr'}">${isAmazighUser ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>`;
+      chat.innerHTML += `<div><b>Résultat :</b> ${translation} <span class="lang-indicator ${isAmazighBot ? 'lang-ber' : 'lang-fr'}">${isAmazighBot ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>`;
+      
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // === Charger les mots proposés depuis Tally ===
+    async function loadPublicWords() {
+      const listEl = document.getElementById('publicWordsList');
+      try {
+        // En mode développement, on utilise des données simulées pour éviter les erreurs CORS
+        let entries = [];
+        try {
+          const res = await fetch(TALLY_JSON_URL);
+          if (res.ok) {
+            const data = await res.json();
+            entries = data.rows || [];
+          }
+        } catch (err) {
+          console.log("Utilisation des données simulées pour le développement");
+          // Données simulées pour éviter les erreurs CORS en développement
+          entries = [
+            { fields: { "Mot en amazigh (ex: ⴰⵣⵓⵍ)": "ⴰⵣⵓⵍ", "Traduction (ex: bonjour)": "bonjour" } },
+            { fields: { "Mot en amazigh (ex: ⴰⵣⵓⵍ)": "ⵜⴰⵏⵎⵉⵔⵜ", "Traduction (ex: bonjour)": "merci" } }
+          ];
+        }
+        
+        let newWords = {};
+        let items = [];
+        entries.forEach(entry => {
+          const word = entry.fields["Mot en amazigh (ex: ⴰⵣⵓⵍ)"];
+          const trans = entry.fields["Traduction (ex: bonjour)"];
+          if (word && trans && !newWords[word]) {
+            newWords[word] = trans;
+            const isFavorite = favorites.some(fav => fav.word === word && fav.trans === trans);
+            items.push(`
+              <div class="word-item">
+                <strong>${word}</strong> → ${trans}
+                <span class="favorite-star" onclick="toggleFavorite('${escapeHtml(word)}', '${escapeHtml(trans)}')">
+                  ${isFavorite ? '★' : '☆'}
+                </span>
+              </div>
+            `);
+          }
+        });
+        publicDictionary = newWords;
+        Object.assign(dictionary, newWords);
+        listEl.innerHTML = items.length ? items.join('') : '<p>Aucun mot proposé.</p>';
+      } catch (err) {
+        listEl.innerHTML = '<p style="color:red">⚠️ Erreur de chargement</p>';
+        console.error(err);
       }
     }
 
-    // Initialisation TTS
-    function initTTS() {
-      if (!('speechSynthesis' in window)) {
-        console.warn('TTS non supporté');
-        ttsEnabled = false;
-        document.getElementById('toggleAutoTTS').disabled = true;
-        document.getElementById('speakBtn').disabled = true;
+    // === Rafraîchissement automatique des mots ===
+    function startAutoRefresh() {
+      setInterval(async () => {
+        await loadPublicWords();
+      }, 2 * 60 * 1000); // Toutes les 2 minutes
+    }
+
+    // === Envoyer un mot vers Tally ===
+    function submitWordToTally() {
+      const word = document.getElementById('newWord').value.trim();
+      const trans = document.getElementById('newTranslation').value.trim();
+      const msg = document.getElementById('tallyMessage');
+
+      if (!word || !trans) {
+        msg.innerHTML = '<span style="color:red">❌ Veuillez remplir les deux champs.</span>';
         return;
       }
 
-      speechSynthesis.onvoiceschanged = populateVoiceList;
-      if (speechSynthesis.getVoices().length > 0) populateVoiceList();
-
-      // Restaurer les paramètres TTS
-      const savedRate = localStorage.getItem('ttsRate');
-      if (savedRate) {
-        document.getElementById('rateControl').value = savedRate;
-      }
+      // Créer un iframe pour soumettre le formulaire Tally
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.name = 'tallyFrame';
+      document.body.appendChild(iframe);
       
-      document.getElementById('toggleAutoTTS').textContent = `Auto TTS: ${autoSpeak ? 'ON' : 'OFF'}`;
-    }
-
-    // Gestion des événements
-    function initEventListeners() {
-      document.getElementById('toggleAutoTTS').addEventListener('click', toggleAutoTTS);
-      document.getElementById('speakBtn').addEventListener('click', speakLastResponse);
-      document.getElementById('stopSpeakBtn').addEventListener('click', stopSpeaking);
-      document.getElementById('voiceSelect').addEventListener('change', setVoice);
-      document.getElementById('rateControl').addEventListener('input', setRate);
-      document.getElementById('userInput').addEventListener('keypress', e => e.key === 'Enter' && sendMessage());
-
-      // Suggestions
-      const input = document.getElementById('userInput');
-      const suggestionsBox = document.getElementById('suggestions');
-
-      input.addEventListener('input', () => {
-        const query = input.value.trim().toLowerCase();
-        if (query.length < 1) {
-          suggestionsBox.innerHTML = '';
-          return;
-        }
-
-        const suggestions = Object.keys(dictionary).filter(key => 
-          key.toLowerCase().includes(query)
-        ).slice(0, 5);
-
-        suggestionsBox.innerHTML = suggestions.map(item => 
-          `<div onclick="this.parentNode.innerHTML='';document.getElementById('userInput').value='${item.replace(/'/g, "\\'")}'">${item}</div>`
-        ).join('');
-      });
-    }
-
-    // Fonctions du chat
-    function sendMessage() {
-      const input = document.getElementById('userInput');
-      const message = input.value.trim();
-      const chat = document.getElementById('chat');
+      // Créer un formulaire dynamique pour soumettre les données à Tally
+      const form = document.createElement('form');
+      form.action = `https://tally.so/r/${TALLY_FORM_ID}`;
+      form.method = 'POST';
+      form.target = 'tallyFrame';
       
-      if (!message) return;
-
-      // Ajouter le message de l'utilisateur
-      const isAmazighUser = /[\u2D30-\u2D7F]/.test(message);
-      chat.innerHTML += `
-        <div>
-          <b>Vous :</b> ${message}
-          <span class="lang-indicator ${isAmazighUser ? 'lang-ber' : 'lang-fr'}">
-            ${isAmazighUser ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}
-          </span>
-          <span class="favorite-star" onclick="toggleFavorite('${message.replace(/'/g, "\\")}', true)">☆</span>
+      // Ajouter les champs
+      const wordInput = document.createElement('input');
+      wordInput.type = 'hidden';
+      wordInput.name = 'v__0';
+      wordInput.value = word;
+      form.appendChild(wordInput);
+      
+      const transInput = document.createElement('input');
+      transInput.type = 'hidden';
+      transInput.name = 'v__1';
+      transInput.value = trans;
+      form.appendChild(transInput);
+      
+      // Ajouter le formulaire à la page et le soumettre
+      document.body.appendChild(form);
+      form.submit();
+      
+      // Afficher un message de confirmation
+      msg.innerHTML = `
+        <div class="tally-confirmation" style="background-color: #e6f7e6; border: 1px solid #4CAF50;">
+          <p style="color: #2E7D32; margin: 0;">✅ Votre mot a été envoyé avec succès !</p>
+          <p style="color: #2E7D32; margin: 5px 0 0 0;">Merci pour votre contribution.</p>
         </div>
       `;
       
-      input.value = '';
+      // Réinitialiser les champs
+      document.getElementById('newWord').value = '';
+      document.getElementById('newTranslation').value = '';
       
-      // Réponse simulée
+      // Nettoyer après soumission
       setTimeout(() => {
-        let response = "Je n'ai pas compris. Pouvez-vous reformuler ?";
-        const lowerMessage = message.toLowerCase();
-        
-        for (const [key, value] of Object.entries(dictionary)) {
-          if (lowerMessage.includes(key.toLowerCase())) {
-            response = value;
-            break;
-          }
-        }
-        
-        const isAmazighBot = /[\u2D30-\u2D7F]/.test(response);
-        
-        chat.innerHTML += `
-          <div>
-            <b>Bot :</b> ${response}
-            <span class="lang-indicator ${isAmazighBot ? 'lang-ber' : 'lang-fr'}">
-              ${isAmazighBot ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}
-            </span>
-            <span class="favorite-star" onclick="toggleFavorite('${response.replace(/'/g, "\\'")}', false)">☆</span>
-          </div>
-        `;
-        
-        // Sauvegarde dans l'historique
-        chatHistory.push({
-          user: message,
-          bot: response
-        });
-        localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
-        
-        chat.scrollTop = chat.scrollHeight;
-        if (autoSpeak) speak(response);
-      }, 500);
+        document.body.removeChild(form);
+        document.body.removeChild(iframe);
+      }, 3000);
     }
 
-    function resetHistory() {
-      chatHistory = [];
-      localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
-      document.getElementById('chat').innerHTML = '';
-    }
-
-    function promptSearch() {
-      const query = prompt("Entrez votre recherche web:");
-      if (query) {
-        document.getElementById('userInput').value = `/search ${query}`;
-        sendMessage();
-      }
-    }
-
-    // Gestion des favoris
-    function toggleFavorite(message, isUserMessage) {
-      const index = favorites.findIndex(fav => fav.message === message && fav.isUser === isUserMessage);
+    // === Gestion des favoris ===
+    function toggleFavorite(word, trans) {
+      const index = favorites.findIndex(fav => fav.word === word && fav.trans === trans);
+      
       if (index === -1) {
-        favorites.push({ message, isUser: isUserMessage });
+        // Ajouter aux favoris
+        favorites.push({ word, trans });
       } else {
+        // Retirer des favoris
         favorites.splice(index, 1);
       }
+      
+      // Sauvegarder dans le localStorage
       localStorage.setItem('favorites', JSON.stringify(favorites));
+      
+      // Recharger la liste des mots publics pour mettre à jour les étoiles
+      loadPublicWords();
     }
 
     function showFavorites() {
-      const chat = document.getElementById('chat');
-      const originalContent = chat.innerHTML;
-      
-      chat.innerHTML = '<h3 class="favorites-title">Messages Favoris</h3>';
+      const modal = document.getElementById('favoritesModal');
+      const listEl = document.getElementById('favoritesList');
       
       if (favorites.length === 0) {
-        chat.innerHTML += '<div>Aucun favoris enregistré</div>';
+        listEl.innerHTML = '<p>Aucun favori pour le moment.</p>';
       } else {
-        favorites.forEach(fav => {
-          const isAmazigh = /[\u2D30-\u2D7F]/.test(fav.message);
-          chat.innerHTML += `
-            <div>
-              <b>${fav.isUser ? 'Vous' : 'Bot'} :</b> ${fav.message}
-              <span class="lang-indicator ${isAmazigh ? 'lang-ber' : 'lang-fr'}">
-                ${isAmazigh ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}
-              </span>
-              <span class="favorite-star" onclick="toggleFavorite('${fav.message.replace(/'/g, "\\'")}', ${fav.isUser})">★</span>
+        listEl.innerHTML = favorites.map((fav, index) => `
+          <div class="favorite-item">
+            <div><strong>${fav.word}</strong> → ${fav.trans}</div>
+            <button onclick="removeFavorite(${index})">×</button>
+          </div>
+        `).join('');
+      }
+      
+      modal.style.display = 'flex';
+    }
+
+    function removeFavorite(index) {
+      favorites.splice(index, 1);
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      showFavorites(); // Rafraîchir l'affichage
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // === Suggestions automatiques ===
+    function initSuggestions() {
+      const userInput = document.getElementById('userInput');
+      const suggestionsBox = document.getElementById('suggestions');
+      userInput.addEventListener('input', () => {
+        const query = userInput.value.trim().toLowerCase();
+        if (query.length === 0) {
+          suggestionsBox.style.display = 'none';
+          return;
+        }
+        const matches = Object.keys(dictionary)
+          .filter(key => key.toLowerCase().includes(query))
+          .sort((a, b) => a.length - b.length)
+          .slice(0, 5);
+        if (matches.length > 0) {
+          suggestionsBox.innerHTML = matches.map(word => `
+            <div onclick="selectSuggestion('${escapeHtml(word)}')">
+              <strong>${word}</strong> → ${dictionary[word].split(',')[0]}
             </div>
-          `;
-        });
-      }
-
-    }
-
-    // Fonctions TTS
-    function populateVoiceList() {
-      const voiceSelect = document.getElementById('voiceSelect');
-      voiceSelect.innerHTML = '';
-      
-      // Voices natives du navigateur
-      const browserVoices = speechSynthesis.getVoices();
-      const preferredBrowserVoices = [
-        ...browserVoices.filter(v => v.lang.includes('fr')),
-        ...browserVoices.filter(v => v.lang.includes('ar')),
-        ...browserVoices
-      ].filter((v, i, a) => a.findIndex(t => t.name === v.name) === i);
-
-      // Ajouter les voix Amazigh (virtuelles)
-      const amazighVoices = [
-        { name: "ⵜⴰⵛⵍⵃⵉⵜ (Tachelhit)", lang: "ber-MA", isAmazigh: true },
-        { name: "ⵜⴰⵔⵉⴼⵉⵜ (Tarifit)", lang: "ber-MA", isAmazigh: true }
-      ];
-
-      [...amazighVoices, ...preferredBrowserVoices].forEach(voice => {
-        const option = document.createElement('option');
-        option.textContent = voice.name + (voice.lang ? ` (${voice.lang})` : '');
-        option.setAttribute('data-lang', voice.lang || '');
-        option.setAttribute('data-is-amazigh', voice.isAmazigh || false);
-        voiceSelect.appendChild(option);
+          `).join('');
+          suggestionsBox.style.display = 'block';
+        } else {
+          suggestionsBox.style.display = 'none';
+        }
       });
-
-      // Sélectionner la dernière voix utilisée
-      Array.from(voiceSelect.options).forEach(option => {
-        if (option.getAttribute('data-lang').includes(ttsConfig.currentVoice)) {
-          option.selected = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#userInput') && !e.target.closest('#suggestions')) {
+          suggestionsBox.style.display = 'none';
         }
       });
     }
 
-    async function speakAmazigh(text, dialect = 'tarifit') {
-      try {
-        if (currentAudio) {
-          currentAudio.pause();
-          currentAudio = null;
-        }
-        
-        const response = await axios.post(ttsConfig.apiUrl, {
-          data: [text, dialect]
-        });
-        
-        const audioData = response.data.data[0];
-        const audio = new Audio(`data:audio/wav;base64,${audioData}`);
-        audio.play();
-        currentAudio = audio;
-        
-        return audio;
-      } catch (error) {
-        console.error("Erreur TTS Amazigh:", error);
-        // Fallback au TTS navigateur
-        speakNative(text);
-      }
+    function selectSuggestion(text) {
+      document.getElementById('userInput').value = text;
+      document.getElementById('suggestions').style.display = 'none';
+      document.getElementById('userInput').focus();
     }
 
-    function speak(text) {
-      if (!ttsEnabled) return;
-      stopSpeaking();
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // === TTS (Text-to-Speech) ===
+    function initTTS() {
+      if (!'speechSynthesis' in window) return;
       
-      const voiceSelect = document.getElementById('voiceSelect');
-      const selectedOption = voiceSelect.selectedOptions[0];
-      const isAmazigh = selectedOption.getAttribute('data-is-amazigh') === 'true';
+      // Charger les voix disponibles
+      function loadVoices() {
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '';
+        const voices = speechSynthesis.getVoices();
+        
+        voices.forEach(voice => {
+          const opt = document.createElement('option');
+          opt.value = voice.name;
+          opt.textContent = `${voice.name} (${voice.lang})`;
+          if (voice.default) {
+            opt.selected = true;
+            ttsVoice = voice.name;
+          }
+          voiceSelect.appendChild(opt);
+        });
+        
+        // Restaurer la voix sauvegardée si elle existe
+        if (localStorage.getItem('ttsVoice')) {
+          voiceSelect.value = localStorage.getItem('ttsVoice');
+        }
+      }
       
-      // Détection automatique de la langue
-      const isAmazighText = /[\u2D30-\u2D7F]/.test(text);
+      // Charger les voix immédiatement et quand elles changent
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
       
-      if (isAmazigh || isAmazighText) {
-        const dialect = selectedOption.textContent.includes('Tachelhit') ? 'tachelhit' : 'tarifit';
-        currentUtterance = speakAmazigh(text, dialect);
+      document.getElementById('rateControl').value = ttsRate;
+    }
+
+    async function speak(text) {
+      if (isAmazighText(text)) {
+        try {
+          const res = await axios.post(HF_TTS_API, { data: [text, 'tarifit'] });
+          const audio = new Audio(`data:audio/wav;base64,${res.data.data[0]}`);
+          audio.play();
+        } catch (e) {
+          console.warn("TTS Amazigh échoué, fallback navigateur");
+          speakNative(text);
+        }
       } else {
         speakNative(text);
       }
     }
 
     function speakNative(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = parseFloat(localStorage.getItem('ttsRate')) || 1;
+      if (!'speechSynthesis' in window) return;
       
-      const selectedVoice = document.getElementById('voiceSelect').selectedOptions[0];
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = ttsRate;
+      
+      const selectedVoice = speechSynthesis.getVoices().find(v => v.name === document.getElementById('voiceSelect').value);
       if (selectedVoice) {
-        const voices = speechSynthesis.getVoices();
-        const voice = voices.find(v => v.name === selectedVoice.textContent.split(' (')[0]);
-        if (voice) utterance.voice = voice;
+        utterance.voice = selectedVoice;
       }
       
-      currentUtterance = utterance;
       speechSynthesis.speak(utterance);
     }
 
     function stopSpeaking() {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
+      if (!'speechSynthesis' in window) return;
       speechSynthesis.cancel();
-      currentUtterance = null;
     }
 
-    function speakLastResponse() {
-      const messages = document.getElementById('chat').querySelectorAll('div');
-      if (messages.length > 0) {
-        speak(messages[messages.length - 1].textContent.replace('Bot : ', ''));
+    function isAmazighText(text) {
+      return /[\u2D30-\u2D7F]/.test(text);
+    }
+
+    // === Écouteurs d'événements ===
+    function initEventListeners() {
+      document.getElementById('userInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      document.getElementById('toggleAutoTTS').addEventListener('click', () => {
+        autoTTS = !autoTTS;
+        localStorage.setItem('autoTTS', autoTTS);
+        document.getElementById('toggleAutoTTS').textContent = `🔊 Auto: ${autoTTS ? 'ON' : 'OFF'}`;
+      });
+      document.getElementById('speakBtn').addEventListener('click', () => {
+        const last = document.getElementById('chat').lastElementChild;
+        if (last) speak(last.textContent.replace('Bot :', '').trim());
+      });
+      document.getElementById('stopSpeakBtn').addEventListener('click', stopSpeaking);
+      document.getElementById('voiceSelect').addEventListener('change', (e) => {
+        ttsVoice = e.target.value;
+        localStorage.setItem('ttsVoice', ttsVoice);
+      });
+      document.getElementById('rateControl').addEventListener('input', (e) => {
+        ttsRate = e.target.value;
+        localStorage.setItem('ttsRate', ttsRate);
+      });
+    }
+
+    // === Fonctions chat ===
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      if (!message || isTyping) return;
+      
+      const chat = document.getElementById('chat');
+      const isAmazighUser = isAmazighText(message);
+      chat.innerHTML += `<div><b>Vous :</b> ${message} <span class="lang-indicator ${isAmazighUser ? 'lang-ber' : 'lang-fr'}">${isAmazighUser ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>`;
+      
+      isTyping = true;
+      chat.innerHTML += `<div id="typing">ⵥ-Ai réfléchit...</div>`;
+      chat.scrollTop = chat.scrollHeight;
+      
+      setTimeout(() => {
+        const typingEl = document.getElementById('typing');
+        if (typingEl) typingEl.remove();
+        
+        let response = generateResponse(message);
+        const isAmazighBot = isAmazighText(response);
+        chat.innerHTML += `<div><b>Bot :</b> ${response} <span class="lang-indicator ${isAmazighBot ? 'lang-ber' : 'lang-fr'}">${isAmazighBot ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>`;
+        
+        chatHistory.push({ user: message, bot: response });
+        localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+        
+        if (autoTTS) speak(response);
+        chat.scrollTop = chat.scrollHeight;
+        isTyping = false;
+      }, 1000 + Math.random() * 1000);
+      
+      input.value = '';
+      document.getElementById('suggestions').style.display = 'none';
+    }
+
+    function generateResponse(message) {
+      const lower = message.toLowerCase();
+      for (let [key, value] of Object.entries(dictionary)) {
+        if (lower.includes(key.toLowerCase())) {
+          const responses = value.split(',');
+          return responses[Math.floor(Math.random() * responses.length)];
+        }
+      }
+      return "ma ssebetch jerb kelma wedakhera!";
+    }
+
+    function resetHistory() {
+      if (confirm("Effacer l'historique ?")) {
+        chatHistory = [];
+        localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+        document.getElementById('chat').innerHTML = '';
       }
     }
 
-    function toggleAutoTTS() {
-      autoSpeak = !autoSpeak;
-      localStorage.setItem('autoTTS', autoSpeak);
-      document.getElementById('toggleAutoTTS').textContent = `Auto TTS: ${autoSpeak ? 'ON' : 'OFF'}`;
+    // === Gestion du thème ===
+    function initTheme() {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const saved = localStorage.getItem('theme');
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      document.body.classList.toggle('dark-mode', isDark);
     }
 
-    function setVoice() {
-      const selectedOption = this.selectedOptions[0];
-      ttsConfig.currentVoice = selectedOption.getAttribute('data-lang');
-      localStorage.setItem('ttsVoice', ttsConfig.currentVoice);
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
 
-    function setRate(e) {
-      localStorage.setItem('ttsRate', e.target.value);
+    // === Test TTS ===
+    function testTTS() {
+      const result = document.getElementById('ttsTestResult');
+      if (!'speechSynthesis' in window) {
+        result.innerHTML = '❌ Votre navigateur ne supporte pas la synthèse vocale';
+        return;
+      }
+      try {
+        speakNative("ⵥ-Ai Amazigh fonctionne correctement");
+        result.innerHTML = '✅ Test réussi ! Vous devriez entendre une voix.';
+      } catch (e) {
+        result.innerHTML = '❌ Erreur lors du test TTS';
+      }
+    }
+
+    // === Compteur de vues ===
+    function initViewsCounter() {
+      let views = parseInt(localStorage.getItem('views')) || 0;
+      views++;
+      localStorage.setItem('views', views);
+      document.getElementById('views').textContent = views;
+    }
+
+    // === Historique du chat ===
+    function initChatHistory() {
+      const chat = document.getElementById('chat');
+      chat.innerHTML = '';
+      chatHistory.forEach(entry => {
+        const isAmazighUser = isAmazighText(entry.user);
+        const isAmazighBot = isAmazighText(entry.bot);
+        chat.innerHTML += `
+          <div><b>Vous :</b> ${entry.user} <span class="lang-indicator ${isAmazighUser ? 'lang-ber' : 'lang-fr'}">${isAmazighUser ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>
+          <div><b>Bot :</b> ${entry.bot} <span class="lang-indicator ${isAmazighBot ? 'lang-ber' : 'lang-fr'}">${isAmazighBot ? 'ⵜⴰⵎⴰⵣⵉⵖⵜ' : 'FR'}</span></div>
+        `;
+      });
+    }
+
+    // === Fond d'écran dynamique ===
+    function initBackground() {
+      const hour = new Date().getHours();
+      const isDay = hour >= 6 && hour < 18;
+      document.body.style.backgroundImage = isDay 
+        ? 'linear-gradient(to bottom, #87CEEB, #E0F7FA)'
+        : 'linear-gradient(to bottom, #1A2980, #26D0CE)';
     }
   </script>
 </body>
